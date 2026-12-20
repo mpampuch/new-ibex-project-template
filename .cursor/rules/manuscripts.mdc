@@ -1,0 +1,16 @@
+---
+alwaysApply: true
+description: Pointer to the manuscript-record rules in agent-resources
+---
+
+# Manuscript record
+
+Every project here ends in a published manuscript. Any task that produces or
+changes scientific content must also create or supersede the Quarto report,
+revealjs deck, and project manuscript under `MANUSCRIPTS/`, as
+`YYYYMMDD_HHMMSS_`-prefixed snapshots that are never edited in place.
+
+Read `agent-resources/cursor/rules/manuscripts.mdc` and
+`agent-resources/instructions/manuscripts-and-reports.md` before writing up.
+
+Remove this stub with `./agent-resources/uninstall.sh` when agent scaffolding is no longer needed.

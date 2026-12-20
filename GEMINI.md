@@ -5,6 +5,9 @@ Read `agent-resources/AGENTS.md` and the repository's `PROJECT.md` before work. 
 - `agent-resources/instructions/nextflow.md`
 - `agent-resources/instructions/hpc.md`
 - `agent-resources/instructions/scientific-writing.md`
+- `agent-resources/instructions/manuscripts-and-reports.md` (every task with scientific content)
+
+Every project ends in a published manuscript. When you do or redo an analysis, write it up in the same task: a Quarto report and revealjs deck per analysis and the project manuscript, under `MANUSCRIPTS/`, as `YYYYMMDD_HHMMSS_`-prefixed snapshots created with `MANUSCRIPTS/_scripts/manuscripts.sh`. Never edit a snapshot in place, and never leave a manuscript that disagrees with the current analysis.
 
 If this harness does not automatically load referenced files, open them explicitly or include their contents in the task context. Do not claim validation was performed unless commands were executed and results observed. Obtain approval before expensive Slurm submissions or destructive data operations.
 

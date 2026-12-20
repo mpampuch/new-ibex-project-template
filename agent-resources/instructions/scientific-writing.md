@@ -2,6 +2,8 @@
 
 Read `../writing/STYLE.md` when present. Treat the user's writing samples as evidence of style; do not infer detailed personal preferences without examples.
 
+For the project manuscript, per-analysis reports, and slide decks under `MANUSCRIPTS/` (layout, timestamped snapshots, Quarto, keeping documents current after a re-analysis), follow `manuscripts-and-reports.md`. The rules below apply to that writing too.
+
 ## Integrity
 - Never invent data, results, quotations, citations, DOIs, p-values, sample sizes, or methods.
 - Verify references against reliable bibliographic sources when available. If verification is unavailable, flag the citation instead of asserting it is correct.

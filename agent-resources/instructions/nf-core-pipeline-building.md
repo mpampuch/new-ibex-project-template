@@ -670,6 +670,10 @@ parallelism (OMP/BLAS/wave). Never put credentials in scripts or logs.
 - When the pipeline reports results, the MultiQC HTML includes the standard
   summaries and any pipeline-specific custom sections (§11), and a test checks
   that those files are produced.
+- Methods text for new or changed pipeline behaviour, and results from real
+  runs, are written up under `MANUSCRIPTS/` as a new timestamped Quarto snapshot
+  (report, revealjs deck, project manuscript) per `manuscripts-and-reports.md`.
+  Stub and test-fixture output is validation, never a finding.
 
 ## 11. MultiQC summaries (including custom summaries)
 

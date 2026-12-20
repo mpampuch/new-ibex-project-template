@@ -1,0 +1,77 @@
+---
+title: "TODO: same title as the document"
+subtitle: "What was done, what came out, what needs your decision"
+author: "TODO: drafted with TODO (agent/model)"
+date: "YYYY-MM-DD HH:MM:SS"
+snapshot-id: "YYYYMMDD_HHMMSS"
+format:
+  revealjs:
+    embed-resources: true
+    slide-number: true
+    scrollable: true
+    smaller: true
+    theme: simple
+---
+
+<!--
+A briefing for the researcher (senior PhD level; genetics, biochemistry,
+bioinformatics, genomics). Purpose: let them understand in a few minutes what
+the agent did and check it. Do not explain field basics. Do explain every
+choice the agent made that the researcher did not specify.
+About 8 to 15 slides. One idea per slide. Numbers must match the document of
+the same snapshot. Delete these comments and every TODO before rendering.
+-->
+
+## In one slide
+
+- **Question:** TODO
+- **What was done:** TODO
+- **Main result:** TODO (with the number)
+- **Needs your decision:** TODO
+
+Snapshot {{< meta snapshot-id >}}
+
+## What changed since the last snapshot
+
+TODO: first snapshot, or what was re-analysed, which numbers moved (old → new),
+and whether any conclusion changed.
+
+## Inputs
+
+TODO: samples (n, groups, exclusions and why), data type, reference build and
+annotation.
+
+## Workflow
+
+TODO: the steps in order, tool and version for each. A simple diagram is fine.
+
+## Choices I made that you did not specify
+
+TODO: parameter, threshold or method; the value chosen; why; what the
+alternative was. Flag anything that changes a scientific result.
+
+## Result 1
+
+TODO: one figure or table, one sentence stating what it shows.
+
+## Result 2
+
+TODO
+
+## Checks and validation
+
+TODO: what was run to verify the work and its actual outcome. Say what was not
+checked.
+
+## Caveats and limitations
+
+TODO
+
+## Decisions needed from you
+
+TODO: numbered questions, each answerable in a line.
+
+## Where everything is
+
+TODO: document PDF, code entry point, output paths, run names or job IDs, git
+commit.

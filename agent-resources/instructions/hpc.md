@@ -24,5 +24,8 @@ Inspect site documentation and existing scripts. Do not invent partition names, 
 ## Reproducibility
 Record as relevant: input IDs/checksums, software and container versions, parameters, reference/annotation versions, job IDs, resource requests, environment details, random seeds, exit statuses, and log locations. Preserve the exact command and configuration for reruns.
 
+## Writing up
+Results from completed jobs are written into the analysis report and project manuscript under `MANUSCRIPTS/` per `manuscripts-and-reports.md`, with job IDs, commands, and output paths in the report's Provenance table. Do not write up numbers from failed or partial jobs. Render Quarto documents only where `quarto` is confirmed available; do not guess a module name.
+
 ## Privacy and access
 Never put passwords, tokens, private keys, or credentials in scripts or logs. Do not copy controlled-access data to unapproved storage or external services. Use least privilege and institutional data governance rules.
