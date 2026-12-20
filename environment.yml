@@ -7,5 +7,6 @@ dependencies:
   - nextflow=24.04.4
   - apptainer=1.3.6
   # - singularity=3.8.6
+  # - quarto  # renders MANUSCRIPTS/ (PDF via Typst, revealjs slides); uncomment if not otherwise available
   # - nf-core=2.14.1
   # - code-server=4.16.1

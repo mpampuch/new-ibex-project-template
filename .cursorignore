@@ -421,3 +421,5 @@ LICENSE
 
 # nf-test files
 .nf-test
+# Manuscript record: let the agent read its own figures, tables, and rendered outputs
+!MANUSCRIPTS/**

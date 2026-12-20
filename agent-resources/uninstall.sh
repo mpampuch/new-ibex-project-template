@@ -28,7 +28,7 @@ if [[ -d "$root/.claude" && ! -L "$root/.claude" ]] && [[ -z "$(ls -A "$root/.cl
 fi
 
 rm -f "$root/AGENTS.md" "$root/CLAUDE.md" "$root/GEMINI.md"
-rm -f "$root/.cursor/rules/pipeline_rules.mdc"
+rm -f "$root/.cursor/rules/pipeline_rules.mdc" "$root/.cursor/rules/manuscripts.mdc"
 if [[ -d "$root/.cursor/rules" ]] && [[ -z "$(ls -A "$root/.cursor/rules")" ]]; then
   rmdir "$root/.cursor/rules"
 fi
@@ -40,5 +40,6 @@ rm -rf "$bundle"
 
 cat <<EOF
 Removed agent-resources/ and the root agent stubs.
-If PROJECT.md still links to agent-resources/instructions/nextflow.md, replace that line with a project-local note.
+If PROJECT.md still links to agent-resources/instructions/, replace those lines with a project-local note.
+MANUSCRIPTS/ was kept: it is project content.
 EOF

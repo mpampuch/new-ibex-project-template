@@ -72,3 +72,4 @@ https://docs.seqera.io/multiqc/custom_content/ for the file format.
 - Lint/format checks are reported if available.
 - Scientific assumptions and reference versions are documented.
 - The command and configuration needed to reproduce validation are included.
+- The Methods text for new or changed pipeline behaviour, and any results from real runs, are written up under `MANUSCRIPTS/` per `manuscripts-and-reports.md`. Output from stubs and test fixtures is described as validation, never as a finding.

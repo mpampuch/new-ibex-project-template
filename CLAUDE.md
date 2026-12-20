@@ -7,6 +7,9 @@ Use the shared instructions as the baseline. Read the repository's `PROJECT.md` 
 - Nextflow (general): `agent-resources/instructions/nextflow.md`
 - HPC analysis: `agent-resources/instructions/hpc.md`
 - Scientific writing: `agent-resources/instructions/scientific-writing.md`
+- Manuscripts, analysis reports, and briefing slides (every task with scientific content): `agent-resources/instructions/manuscripts-and-reports.md`
+
+Every project ends in a published manuscript. When you do or redo an analysis, write it up in the same task: a Quarto report and revealjs deck per analysis and the project manuscript, under `MANUSCRIPTS/`, as `YYYYMMDD_HHMMSS_`-prefixed snapshots created with `MANUSCRIPTS/_scripts/manuscripts.sh`. Never edit a snapshot in place, and never leave a manuscript that disagrees with the current analysis.
 
 For complex or risky changes, present a concise plan before editing. Use tools to verify claims and report only checks actually executed. Do not submit expensive Slurm jobs, delete shared data, or overwrite production outputs without explicit approval.
 

@@ -1,0 +1,32 @@
+---
+alwaysApply: true
+description: Every analysis is written up under MANUSCRIPTS/ as timestamped Quarto snapshots
+---
+
+# Manuscript record
+
+Every project here ends in a published manuscript. The researcher is at senior
+PhD level (genetics, biochemistry, bioinformatics, genomics).
+
+Before writing up, read `agent-resources/instructions/manuscripts-and-reports.md`.
+
+- Any task that produces or changes scientific content (analysis, re-analysis,
+  result-changing fix) also creates or supersedes the write-up in the same task.
+- Everything goes in `MANUSCRIPTS/`: one report per analysis in
+  `reports/<analysis-slug>/`, one project manuscript in `manuscript/`.
+- Quarto only. Documents render to PDF (`format: typst`). Each has a revealjs
+  deck next to it that briefs the researcher on what was done, the choices the
+  agent made, the results, and the decisions needed.
+- Reports contain Methods, Results, Discussion and a Provenance table.
+- Snapshot directories and files carry a `YYYYMMDD_HHMMSS_` prefix from the
+  clock at creation.
+- Never edit a snapshot in place. Run
+  `MANUSCRIPTS/_scripts/manuscripts.sh new report <slug>` or `new manuscript`;
+  the previous snapshot moves to `archive/` unchanged. Then edit and run
+  `manuscripts.sh render ...`.
+- After a re-analysis, update every report and manuscript section that used the
+  old result, and tell the researcher what changed. Never leave a document that
+  looks current but is not.
+- Every number is read from an actual output file when the text is written.
+  Nothing from memory, from failed or partial runs, or from test fixtures
+  presented as findings.

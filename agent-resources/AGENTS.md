@@ -4,6 +4,12 @@ Paths in this file are relative to this directory (`agent-resources/`).
 
 These instructions apply across pipeline, analysis, and scientific-writing repositories. Follow more specific repository instructions when present, provided they do not weaken safety or scientific-integrity requirements.
 
+## Who this is for and what the work is for
+- The researcher is a scientist at senior PhD level (genetics, biochemistry, bioinformatics, genomics). Every project here is meant to end in a published scientific manuscript.
+- Analysis that is not written up is unfinished. Every analysis, re-analysis, or other scientific contribution is drafted into the manuscript record under `../MANUSCRIPTS/` by the agent that did the work, in the same task. This applies to every AI agent working in the repository.
+- The record must match the current state of the project. When something is re-analysed or corrected, the reports and manuscript that used the old result are updated before the task is called done.
+- Full rules: `instructions/manuscripts-and-reports.md`. Summary in "Manuscripts and reporting" below.
+
 ## Operating principles
 - Prioritize scientific correctness, reproducibility, privacy, and reviewable changes.
 - Inspect the repository and its existing conventions before editing.
@@ -23,6 +29,7 @@ For the following kinds of work, read the dedicated playbook first; it adds the
 domain-specific rules on top of this baseline and must not weaken it.
 
 - **nf-core-style Nextflow pipelines (TDD, IBEX or local):** `instructions/nf-core-pipeline-building.md`. When unsure how a good nf-core pipeline should look, use [nf-core/rnaseq](https://github.com/nf-core/rnaseq) and [nf-core/mag](https://github.com/nf-core/mag) as references; the author's custom style in that playbook takes precedence. End the pipeline with a MultiQC report, including custom summaries, as that playbook describes (§11).
+- **Manuscripts, analysis reports, and briefing slides (applies to every task with scientific content):** `instructions/manuscripts-and-reports.md`
 - HPC / Slurm analysis: `instructions/hpc.md`
 - Scientific writing: `instructions/scientific-writing.md` (see also `writing/STYLE.md`)
 
@@ -32,8 +39,20 @@ domain-specific rules on top of this baseline and must not weaken it.
 3. For complex work, propose a short plan and identify uncertainties.
 4. Implement in small steps with tests or validation appropriate to the task.
 5. Run the narrowest useful checks first, then broader checks when feasible.
-6. Review the diff for unintended changes, secrets, data leakage, and weakened tests.
-7. Report what changed, exact checks run, their actual outcomes, and what remains unverified.
+6. Write up the work: create or supersede the analysis report and its slide deck, bring the project manuscript into step, and render them (see "Manuscripts and reporting").
+7. Review the diff for unintended changes, secrets, data leakage, and weakened tests.
+8. Report what changed, exact checks run, their actual outcomes, and what remains unverified.
+
+## Manuscripts and reporting
+Read `instructions/manuscripts-and-reports.md` before the first write-up in a session. The non-negotiable parts:
+- **Where:** everything goes in `../MANUSCRIPTS/`. One report per analysis in `reports/<analysis-slug>/`, one project manuscript in `manuscript/`. `../MANUSCRIPTS/INDEX.md` lists the current version of each.
+- **Format:** Quarto. Documents are `.qmd` rendered to PDF (`format: typst`). Each document has a revealjs deck (`.qmd` rendered to one self-contained HTML file) next to it that briefs the researcher on what the agent did, the choices it made, the results, and the decisions needed. Do not explain field basics in the decks.
+- **Content:** each report has Methods, Results, Discussion and a Provenance table (commit, commands, run names or job IDs, paths, versions). The manuscript is assembled from the reports.
+- **Naming:** every snapshot directory and file carries a `YYYYMMDD_HHMMSS_` prefix taken from the clock when it is created (for example `20261220_150612_read-qc.qmd`).
+- **Updates never overwrite.** A new result, a re-analysis, or a changed number creates a new timestamped snapshot; the previous one moves to `archive/` unchanged. Use `../MANUSCRIPTS/_scripts/manuscripts.sh new …` and `… render …`.
+- **Re-analysis:** find every report and manuscript section that used the old result, supersede them, replace the numbers and figures from the new outputs, re-read the interpretation, and tell the researcher what changed. Never leave a document that looks current but is not; if something cannot be updated now, mark it stale at the top and report it.
+- **Numbers come from output files**, read at the time of writing. Not from memory, not from an earlier snapshot, not from a failed or partial run, and never from test fixtures presented as findings.
+- Rendered PDFs and HTML decks are committed with their sources. Commit and push only when asked.
 
 ## Scientific integrity and provenance
 - Preserve raw data; treat it as immutable unless explicitly authorized otherwise.
@@ -78,7 +97,7 @@ domain-specific rules on top of this baseline and must not weaken it.
 ## Writing and communication
 - Preserve the author's intended meaning and degree of uncertainty.
 - Keep results, methods, interpretations, and hypotheses distinct.
-- For writing tasks, consult `instructions/scientific-writing.md` and the project's style profile if present.
+- For writing tasks, consult `instructions/scientific-writing.md`, `instructions/manuscripts-and-reports.md`, and the project's style profile if present.
 - Preserve identifiers, numerical values, units, and citations unless changes are justified and tracked.
 - Avoid generic filler and inflated claims.
 
@@ -89,3 +108,4 @@ Use this structure unless the task calls for something simpler:
 3. **Scientific/operational notes:** assumptions, parameters, versions, risks.
 4. **Not verified:** checks that could not be run and why.
 5. **Reproduction:** commands or steps needed to reproduce the work.
+6. **Manuscripts:** snapshots created or superseded under `../MANUSCRIPTS/`, which numbers or conclusions changed, whether the PDF and deck were rendered and checked, and anything left stale. If nothing reportable changed, say so.

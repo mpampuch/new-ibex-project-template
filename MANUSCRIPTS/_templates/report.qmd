@@ -1,0 +1,92 @@
+---
+title: "TODO: analysis title"
+subtitle: "Analysis report"
+author: "TODO: researcher; drafted with TODO (agent/model)"
+date: "YYYY-MM-DD HH:MM:SS"
+snapshot-id: "YYYYMMDD_HHMMSS"
+format:
+  typst:
+    toc: true
+    number-sections: true
+    papersize: a4
+    margin:
+      x: 2.2cm
+      y: 2.4cm
+bibliography: references.bib
+---
+
+<!--
+One report per analysis or piece of work. Rules: MANUSCRIPTS/README.md and
+agent-resources/instructions/manuscripts-and-reports.md.
+Delete these comments and every TODO before rendering. Leave a section in place
+and write "Not done yet" rather than removing it.
+-->
+
+Snapshot {{< meta snapshot-id >}}. Status: TODO (draft / awaiting researcher review / reviewed).
+
+# Summary
+
+TODO: three to five sentences. The question, what was done, the main result with
+its number, and what is still open.
+
+# Background and aim
+
+TODO: the question this analysis answers and why it matters for the project.
+
+# Methods
+
+<!--
+Manuscript-ready prose, past tense. Name every tool with its version, every
+non-default parameter, the reference genome build and annotation release, the
+sample set with inclusions and exclusions, and the statistical test with its
+multiple-testing correction. Cite tools with entries in references.bib.
+-->
+
+TODO
+
+# Results
+
+<!--
+Report what was observed. Every number, figure and table must come from an
+output file listed under Provenance. Keep observations here and interpretation
+in the Discussion. Include negative and null results.
+Figures: ![Caption.](figures/name.png){#fig-name}  cited as @fig-name.
+-->
+
+TODO
+
+# Discussion
+
+<!--
+Interpretation proportional to the evidence. Keep hypotheses marked as
+hypotheses. State limitations and alternative explanations.
+-->
+
+TODO
+
+# Open questions and next steps
+
+TODO: decisions the researcher needs to make, checks not yet run, planned work.
+
+# Provenance {.appendix}
+
+<!-- Fill every row. Write "not recorded" rather than guessing. -->
+
+| Item | Value |
+| --- | --- |
+| Repository commit | TODO |
+| Analysis code / entry point | TODO |
+| Exact command(s) | TODO |
+| Run name(s) / Slurm job ID(s) | TODO |
+| Input data (paths, accessions, checksums) | TODO |
+| Output paths used for this report | TODO |
+| Software and container versions | TODO |
+| Reference genome build / annotation | TODO |
+| Random seeds | TODO |
+| Drafted by (agent/model) | TODO |
+| Reviewed by researcher | no |
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

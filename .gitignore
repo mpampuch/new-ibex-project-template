@@ -1,3 +1,5 @@
+# NOTE: the MANUSCRIPTS/ re-include rules at the end of this file must stay last.
+
 # =============================================================================
 # LARGE DATA FILES
 # =============================================================================
@@ -462,3 +464,19 @@ element/
 node/
 edge/
 vertex/
+
+# =============================================================================
+# MANUSCRIPTS (keep last)
+# =============================================================================
+
+# Many directory names above (assembly/, annotation/, clustering/, figure/ ...)
+# are likely analysis slugs. Re-include everything under MANUSCRIPTS/ so a
+# report is never silently untracked, then ignore only render debris.
+!MANUSCRIPTS/
+!MANUSCRIPTS/**
+MANUSCRIPTS/**/.quarto/
+MANUSCRIPTS/**/*_files/
+MANUSCRIPTS/**/.DS_Store
+MANUSCRIPTS/**/*.log
+MANUSCRIPTS/**/*.tmp
+MANUSCRIPTS/**/*.stamp.*

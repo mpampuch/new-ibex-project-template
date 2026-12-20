@@ -1,0 +1,80 @@
+---
+title: "TODO: working title"
+subtitle: "Manuscript draft"
+author: "TODO: authors"
+date: "YYYY-MM-DD HH:MM:SS"
+snapshot-id: "YYYYMMDD_HHMMSS"
+format:
+  typst:
+    toc: false
+    number-sections: true
+    papersize: a4
+    margin:
+      x: 2.2cm
+      y: 2.4cm
+bibliography: references.bib
+---
+
+<!--
+The project manuscript. It is assembled from the analysis reports in
+MANUSCRIPTS/reports/ and must agree with their current snapshots.
+Rules: MANUSCRIPTS/README.md and
+agent-resources/instructions/manuscripts-and-reports.md.
+Target journal, word limits and reporting guideline: see PROJECT.md.
+Delete these comments before rendering. Leave a section in place and write
+"Not drafted yet" rather than removing it.
+-->
+
+Snapshot {{< meta snapshot-id >}}. Draft, not peer reviewed.
+
+# Abstract {.unnumbered}
+
+TODO
+
+# Introduction
+
+TODO
+
+# Results
+
+<!--
+One subsection per finding. Every number, figure and table must match the
+current snapshot of the report it comes from (see Source reports below).
+-->
+
+TODO
+
+# Discussion
+
+TODO
+
+# Methods
+
+<!-- Reproducible detail: tools, versions, parameters, references, statistics. -->
+
+TODO
+
+# Data and code availability
+
+TODO: repository URL and commit or release, data accessions, container images.
+
+# Acknowledgements {.unnumbered}
+
+TODO. State the use of AI assistance as the target journal requires.
+
+# Source reports {.appendix}
+
+<!--
+One row per analysis report this draft draws on. The snapshot column is what
+makes a stale manuscript detectable: if a report has a newer snapshot than the
+one listed here, this manuscript is out of date.
+-->
+
+| Manuscript section | Report | Report snapshot used |
+| --- | --- | --- |
+| TODO | TODO | TODO |
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

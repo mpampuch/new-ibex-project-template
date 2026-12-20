@@ -41,6 +41,12 @@ warn_file "agent-resources/GEMINI.md"
 warn_file "PROJECT.md"
 warn_file ".gitignore"
 warn_file ".cursorignore"
+warn_file "agent-resources/instructions/manuscripts-and-reports.md"
+warn_file "MANUSCRIPTS/README.md"
+warn_file "MANUSCRIPTS/_scripts/manuscripts.sh"
+warn_file "MANUSCRIPTS/_templates/report.qmd"
+warn_file "MANUSCRIPTS/_templates/manuscript.qmd"
+warn_file "MANUSCRIPTS/_templates/slides.qmd"
 
 if [[ -d "$target/agent-resources/instructions" ]]; then
   printf 'OK      agent-resources/instructions/ directory\n'

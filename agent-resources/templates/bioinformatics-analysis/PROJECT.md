@@ -34,3 +34,12 @@
 - Validation/test command:
 - Expected outputs:
 - Where provenance and session information are recorded:
+
+## Manuscript and reporting
+- Target journal / venue:
+- Reporting guideline:
+- Working title:
+- Authors and affiliations:
+- Planned analyses (one report slug each, under `MANUSCRIPTS/reports/`):
+- Where Quarto is available for rendering (local / cluster module or environment, verified):
+- Current versions: see `MANUSCRIPTS/INDEX.md`.
