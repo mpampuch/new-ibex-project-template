@@ -47,6 +47,8 @@ domain-specific rules on top of this baseline and must not weaken it.
 Read `instructions/manuscripts-and-reports.md` before the first write-up in a session. The non-negotiable parts:
 - **Where:** everything goes in `../MANUSCRIPTS/`. One report per analysis in `reports/<analysis-slug>/`, one project manuscript in `manuscript/`. `../MANUSCRIPTS/INDEX.md` lists the current version of each.
 - **Format:** Quarto. Documents are `.qmd` rendered to PDF (`format: typst`). Each document has a revealjs deck (`.qmd` rendered to one self-contained HTML file) next to it that briefs the researcher on what the agent did, the choices it made, the results, and the decisions needed. Do not explain field basics in the decks.
+- **Visual first:** show every main result as a figure. Include suitable images the analysis already produced, and plot tables or metrics that have no figure yet with a small script kept in the snapshot's `figures/`. Captions state the finding.
+- **Render it yourself:** after every edit to a snapshot run `… render …`, open the PDF and the deck, and check that every figure appears. Never hand over an unrendered or stale snapshot or ask the researcher to render; if Quarto cannot be run, report that as a blocker.
 - **Content:** each report has Methods, Results, Discussion and a Provenance table (commit, commands, run names or job IDs, paths, versions). The manuscript is assembled from the reports.
 - **Naming:** every snapshot directory and file carries a `YYYYMMDD_HHMMSS_` prefix taken from the clock when it is created (for example `20261220_150612_read-qc.qmd`).
 - **Updates never overwrite.** A new result, a re-analysis, or a changed number creates a new timestamped snapshot; the previous one moves to `archive/` unchanged. Use `../MANUSCRIPTS/_scripts/manuscripts.sh new …` and `… render …`.
@@ -108,4 +110,4 @@ Use this structure unless the task calls for something simpler:
 3. **Scientific/operational notes:** assumptions, parameters, versions, risks.
 4. **Not verified:** checks that could not be run and why.
 5. **Reproduction:** commands or steps needed to reproduce the work.
-6. **Manuscripts:** snapshots created or superseded under `../MANUSCRIPTS/`, which numbers or conclusions changed, whether the PDF and deck were rendered and checked, and anything left stale. If nothing reportable changed, say so.
+6. **Manuscripts:** snapshots created or superseded under `../MANUSCRIPTS/`, which numbers or conclusions changed, the paths of the rendered PDF and deck and that they were opened and checked, figures added or redrawn, and anything left stale or unrendered. If nothing reportable changed, say so.

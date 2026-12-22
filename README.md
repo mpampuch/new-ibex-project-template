@@ -386,7 +386,7 @@ When the pipeline no longer needs that scaffolding, run `./agent-resources/unins
 
 ### Manuscripts, reports, and slides
 
-Every project is expected to end in a publication, so agents write up their work as they go. [`MANUSCRIPTS/`](MANUSCRIPTS/README.md) holds a Quarto report (PDF) and revealjs briefing deck for each analysis, plus the project manuscript assembled from them. Snapshots are prefixed `YYYYMMDD_HHMMSS_` and never edited in place: a re-analysis creates a new snapshot and archives the old one. `MANUSCRIPTS/INDEX.md` lists the current version of each. The rules agents follow are in `agent-resources/instructions/manuscripts-and-reports.md`.
+Every project is expected to end in a publication, so agents write up their work as they go. [`MANUSCRIPTS/`](MANUSCRIPTS/README.md) holds a Quarto report (PDF) and revealjs briefing deck for each analysis, plus the project manuscript assembled from them. Snapshots are prefixed `YYYYMMDD_HHMMSS_` and never edited in place: a re-analysis creates a new snapshot and archives the old one. Agents show results as figures and render the PDF and deck themselves, so there is nothing to render before reading. `MANUSCRIPTS/INDEX.md` lists the current version of each and flags any snapshot whose render is missing or stale. The rules agents follow are in `agent-resources/instructions/manuscripts-and-reports.md`.
 
 ```bash
 MANUSCRIPTS/_scripts/manuscripts.sh new report <analysis-slug>

@@ -24,6 +24,14 @@ the analysis, while the details are still known:
 
 All of it is Quarto. Documents render to PDF, decks render to revealjs HTML.
 
+Two things the researcher expects of every write-up:
+
+- **It is visual.** Results are shown as figures wherever a figure can carry
+  them (section 7).
+- **It arrives rendered.** The agent renders the PDF and the deck itself, in
+  the same task, and hands over files that open. The researcher never has to
+  run Quarto to read a report (section 9).
+
 The second purpose is accuracy over time. Analyses get rerun. A manuscript
 that still carries the numbers from the previous run is worse than no
 manuscript, because it looks finished. The documents must always describe the
@@ -56,7 +64,7 @@ MANUSCRIPTS/
 │   │   ├── 20261220_150612_manuscript.pdf
 │   │   ├── 20261220_150612_manuscript_slides.qmd
 │   │   ├── 20261220_150612_manuscript_slides.html
-│   │   ├── figures/  tables/  references.bib
+│   │   ├── figures/  tables/  references.bib  .render-stamp
 │   └── archive/                              superseded snapshots, unchanged
 └── reports/
     └── <analysis-slug>/      one per analysis, kebab-case (read-qc, variant-calling)
@@ -106,7 +114,11 @@ MANUSCRIPTS/_scripts/manuscripts.sh render manuscript
 `new` copies the current snapshot to a new timestamped directory, renames the
 files, updates `date` and `snapshot-id` in the front matter, removes the old
 rendered PDF and HTML from the copy, moves the old snapshot to `archive/`, adds
-an entry to the unit's `CHANGELOG.md`, and rewrites `INDEX.md`. With no current
+an entry to the unit's `CHANGELOG.md`, and rewrites `INDEX.md`. `render`
+renders the document and the deck, checks both files exist, and records a
+checksum of the snapshot's sources in `.render-stamp`. `INDEX.md` marks a unit
+`stale render` when its sources have changed since that stamp, so run `render`
+again after every edit, including a changed figure. With no current
 snapshot it starts from `_templates/`. Use the script rather than doing these
 steps by hand; if it cannot run, do the same steps manually and say so.
 
@@ -129,11 +141,14 @@ researcher. If in doubt, make a new snapshot. They are cheap.
    (`differential-expression`, not `deseq2-run-3`). Check `INDEX.md` first: if
    a report for this analysis already exists, this is a re-analysis (5.2).
 2. `manuscripts.sh new report <slug>`.
-3. Write the report (section 6) and its deck (section 7) from the actual
-   outputs.
-4. Fill in the `CHANGELOG.md` entry.
-5. Render. Confirm the PDF and HTML exist.
-6. Update the project manuscript (5.3).
+3. Take inventory of what the analysis produced that can be shown: images it
+   already wrote, and tables or metrics that can be plotted (section 7).
+4. Write the report (section 6), its figures (section 7) and its deck
+   (section 8) from the actual outputs.
+5. Fill in the `CHANGELOG.md` entry.
+6. Render, open the PDF and the deck, and check them (section 9). Do not leave
+   this step to the researcher.
+7. Update the project manuscript (5.3).
 
 ### 5.2 Re-analysis, correction, or changed inputs
 
@@ -186,7 +201,10 @@ an empty snapshot.
 
 ### 5.5 Before finishing any task
 
-- Does `INDEX.md` list a rendered PDF and deck for every unit you touched?
+- Does `INDEX.md` list a rendered PDF and deck for every unit you touched,
+  with none marked `not rendered` or `stale render`?
+- Does every main result in the snapshots you created have a figure, or a line
+  saying why it has none?
 - Does every report snapshot newer than the manuscript's *Source reports*
   entry have a reason to be newer? If not, the manuscript is stale.
 - Is every `TODO` in the snapshots you created gone or replaced by an explicit
@@ -224,13 +242,72 @@ full. In addition:
   An AI is never listed as an author of the manuscript.
 - **Follow the author's voice.** Read `../writing/STYLE.md`. Until it is
   calibrated, write plainly and state that the style is provisional.
-- **Figures and tables.** Copy the final figure files into the snapshot's
-  `figures/` and small summary tables into `tables/`. Keep them small (plots
-  and summary tables, not data). Record the script and input that produced
-  each one in Provenance. Do not put controlled-access or identifiable data in
-  a snapshot.
+- **Figures and tables.** Section 7. Small summary tables go in the
+  snapshot's `tables/`. Do not put controlled-access or identifiable data in a
+  snapshot.
 
-## 7. The decks
+## 7. Figures and visual reporting
+
+Make reports and decks as visual as the results allow. A reader should be able
+to follow the Results section from the figures and their captions alone.
+
+**What to show**
+
+- Every main result gets a figure. The number it supports is still stated in
+  the text.
+- Start with what already exists. List the images the analysis produced
+  (pipeline plots, MultiQC plots, tool output such as coverage, PCA, volcano or
+  dot plots) and include the ones that carry a result. Copy the file into the
+  snapshot; do not link to a path outside it.
+- Then plot what has no figure yet. When the analysis produced tables, metrics
+  or logs with no figure, write a small plotting script and make one. Typical
+  cases: per-sample QC metrics, read or feature counts through the workflow's
+  steps, distributions, before and after comparisons, and in a re-analysis the
+  old values against the new.
+- Add a workflow diagram or a sample overview when it saves a paragraph of
+  Methods.
+- If a result has no sensible figure (a single count, a yes or no outcome),
+  give the number or a small table and do not invent a plot for it.
+- Do not add figures that carry no result. Six figures that each show
+  something are better than twenty.
+
+**How to make them**
+
+- Figure files go in the snapshot's `figures/`. A plotting script written for
+  the report goes there too, next to its output and under the same name
+  (`figures/mapping-rate.py` writes `figures/mapping-rate.png`), so an archived
+  snapshot keeps the code for its own figures.
+- Use the plotting language the project already uses. Otherwise use what is
+  installed; do not install software or change a shared environment to draw a
+  plot.
+- Plotting scripts read final output files and draw. They do not filter,
+  normalise, model or test; that belongs to the analysis, upstream. Run them
+  before rendering, not from inside the `.qmd` (section 9).
+- Keep `figures/` small: plots and the scripts that draw them, not the data.
+  A script reads its input from the path where the analysis wrote it.
+
+**Standards**
+
+- The caption states the finding, then what is plotted, the sample set and n.
+- Axes are labelled with units. Scales that are log or truncated say so.
+- Use a colour-blind-safe palette, and the same colour for the same group in
+  every figure of the snapshot.
+- PDF documents take PNG at 300 dpi or SVG. Text is legible at page width.
+- Each figure has a `#fig-` label and is cited in the text (`@fig-name`).
+- The deck uses the same figure files as the document.
+
+**Integrity**
+
+- A figure is drawn from the same output files as the numbers next to it.
+- A plot of stub or test-fixture output is labelled as validation, never shown
+  as a finding.
+- Show all samples. If one is left out of a plot, the caption says which and
+  why.
+- After a re-analysis, redraw every affected figure from the new outputs.
+- Provenance lists, for each figure, the script or tool that made it, the
+  input file, and the commit.
+
+## 8. The decks
 
 One deck per snapshot, from `_templates/slides.qmd`. It is a briefing, not a
 conference talk.
@@ -244,37 +321,56 @@ conference talk.
   where everything is.
 - Numbers on slides are the same numbers as in the document of the same
   snapshot.
-- Prefer a figure or a small table to a paragraph.
+- Each result slide is a figure with one sentence saying what it shows. Use a
+  small table when there is no figure, and a paragraph only as a last resort.
 
-## 8. Quarto
+## 9. Quarto and rendering
+
+Rendering is part of the write-up and it is the agent's job. The researcher
+opens a PDF and an HTML deck; they are never asked to run Quarto first.
+
+- Render with `manuscripts.sh render ...` after every edit to a snapshot,
+  before the task ends. This includes small edits and a replaced figure. Do not
+  ask whether to render and do not end with "run this to render".
+- Open the rendered PDF and HTML and check them before reporting them as done:
+  a render that exits 0 can still have a missing figure or an unresolved
+  cross-reference. Check that every figure appears and is legible.
+- Give the paths of the PDF and the deck in the completion report.
+- Check `quarto --version` first. If `quarto` is not on `PATH`, look for it
+  before giving up: `module avail quarto` on the cluster, the project's conda
+  or pixi environments, and `PROJECT.md`. Use what you find; do not guess a
+  module or environment name and do not install software without asking.
+- If Quarto really cannot be run here, the task is not finished. Leave the
+  `.qmd` files correct and complete, and report the unrendered snapshot as a
+  blocker at the top of the completion report, with what you tried and the
+  render command.
+
+Settings:
 
 - Documents use `format: typst` (PDF without a LaTeX install). Decks use
   `format: revealjs` with `embed-resources: true`, so each deck is one HTML
   file that opens offline. Keep these settings unless the researcher asks for a
   change; switch to a journal's LaTeX template only on request.
-- Check `quarto --version` before rendering. Do not guess a module or
-  environment name on the cluster. If Quarto is unavailable, leave the `.qmd`
-  files correct and complete, report that nothing was rendered, and give the
-  render command.
 - Do not run analyses inside a `.qmd`. Heavy computation belongs to the
   pipeline or analysis scripts. A document may read a small table from its own
-  `tables/` directory to print it; anything more belongs upstream. Rendering
-  must be fast and must not submit jobs.
-- Open the rendered PDF or HTML and check it before reporting it as done: a
-  render that exits 0 can still have a missing figure or an unresolved
-  cross-reference.
-- Rendered PDFs and HTML decks are committed together with their sources.
+  `tables/` directory to print it; anything more belongs upstream. Figures are
+  drawn by their scripts before rendering (section 7). Rendering must be fast
+  and must not submit jobs.
+- Rendered PDFs and HTML decks are committed together with their sources and
+  the snapshot's `.render-stamp`.
 
-## 9. Git
+## 10. Git
 
-Commit a snapshot as one unit: sources, rendered outputs, the archive move, the
+Commit a snapshot as one unit: sources, figures and their scripts, rendered
+outputs, `.render-stamp`, the archive move, the
 `CHANGELOG.md` entry and `INDEX.md`. Commit and push only when the researcher
 asks. Do not rewrite history to remove an archived snapshot.
 
-## 10. Completion report
+## 11. Completion report
 
 Add to the report structure in `../AGENTS.md`:
 
 - **Manuscripts:** snapshots created (paths), what they supersede, which
-  numbers or conclusions changed, whether PDF and deck were rendered and
-  checked, and anything left stale or unverified.
+  numbers or conclusions changed, the paths of the rendered PDF and deck and
+  that you opened and checked them, which figures were added or redrawn, and
+  anything left stale, unrendered or unverified.
