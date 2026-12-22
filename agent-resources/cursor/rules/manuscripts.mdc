@@ -28,10 +28,13 @@ Before writing up, read `agent-resources/instructions/manuscripts-and-reports.md
   that have none with a small script kept in the snapshot's `figures/`.
 - Render it yourself. After every edit run `manuscripts.sh render ...`, open
   the PDF and deck, and check them. Never ask the researcher to render.
-- After rendering, try to run `getrsync <absolute path to MANUSCRIPTS>` and
-  paste the `rsync` command it prints in the chat, in a code block of its own.
-  Do not run the `rsync`. If `getrsync` is unavailable, say so and give the
-  path; do not make up a command.
+- `getrsync` is an alias the researcher has on the IBEX HPC only; check that
+  it exists first (`type getrsync`). If it does, after rendering run
+  `getrsync <absolute path to MANUSCRIPTS>` and paste the `rsync` command it
+  prints in the chat, in a code block of its own. Do not run the `rsync`. If it
+  does not exist, write the `getrsync` line itself instead (for example
+  `getrsync /ibex/project/c2303/20251019_Galdi-T2T-Assembly/MANUSCRIPTS`); do not
+  make up the `rsync` command.
 - After a re-analysis, update every report and manuscript section that used the
   old result, and tell the researcher what changed. Never leave a document that
   looks current but is not.

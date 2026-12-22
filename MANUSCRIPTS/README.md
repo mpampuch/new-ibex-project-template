@@ -105,4 +105,5 @@ If that bundle has been removed, these are the ones that matter:
    render a snapshot before reading it.
 10. After rendering, agents run `getrsync <absolute path to MANUSCRIPTS>` and
     paste the `rsync` command it prints in the chat, so the files can be
-    copied to a laptop.
+    copied to a laptop. `getrsync` is an alias on the IBEX HPC only; where it
+    does not exist, agents write the `getrsync` line itself instead.
