@@ -103,3 +103,6 @@ If that bundle has been removed, these are the ones that matter:
    tables and metrics that have none.
 9. Render after every edit and check the PDF and deck. Nobody should have to
    render a snapshot before reading it.
+10. After rendering, agents run `getrsync <absolute path to MANUSCRIPTS>` and
+    paste the `rsync` command it prints in the chat, so the files can be
+    copied to a laptop.
