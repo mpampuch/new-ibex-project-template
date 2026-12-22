@@ -209,6 +209,9 @@ an empty snapshot.
   entry have a reason to be newer? If not, the manuscript is stale.
 - Is every `TODO` in the snapshots you created gone or replaced by an explicit
   "not done yet"?
+- Did you print the download command for what you rendered: the `getrsync`
+  output, or the `getrsync` line itself where the alias does not exist
+  (section 9)?
 
 ## 6. Content rules
 
@@ -345,6 +348,41 @@ opens a PDF and an HTML deck; they are never asked to run Quarto first.
   blocker at the top of the completion report, with what you tried and the
   render command.
 
+Download command:
+
+The researcher reads the PDF and the deck on their own computer, so after
+rendering give them a command that fetches the files.
+
+- `getrsync` is an alias the researcher has on the IBEX HPC only. Check that
+  it exists before using it: `type getrsync`, or `bash -ic 'type getrsync'`
+  because a non-interactive shell does not load aliases.
+- If it exists, run it on the absolute path of what you rendered: the
+  project's `MANUSCRIPTS/` directory, or the one report directory if only that
+  changed. It prints an `rsync` command; it does not copy anything.
+
+  ```bash
+  getrsync /ibex/project/c2303/20251019_Galdi-T2T-Assembly/MANUSCRIPTS
+  ```
+
+- Paste the output verbatim in the chat, in a fenced code block of its own, so
+  it can be copied in one go. It looks like this:
+
+  ```bash
+  rsync -av --progress --partial --mkpath --max-size=10m pampum@ilogin.ibex.kaust.edu.sa:/ibex/project/c2303/20251019_Galdi-T2T-Assembly/MANUSCRIPTS .
+  ```
+
+- Only print the command. Do not run the `rsync` yourself.
+- If `getrsync` does not exist (any machine other than IBEX, or a shell that
+  cannot see the alias), write the `getrsync` line itself in the code block
+  instead, with the real absolute path, for the researcher to run on IBEX:
+
+  ```bash
+  getrsync /ibex/project/c2303/20251019_Galdi-T2T-Assembly/MANUSCRIPTS
+  ```
+
+  Do not write the `rsync` command yourself: the user name and login host
+  would be guesses.
+
 Settings:
 
 - Documents use `format: typst` (PDF without a LaTeX install). Decks use
@@ -372,5 +410,7 @@ Add to the report structure in `../AGENTS.md`:
 
 - **Manuscripts:** snapshots created (paths), what they supersede, which
   numbers or conclusions changed, the paths of the rendered PDF and deck and
-  that you opened and checked them, which figures were added or redrawn, and
+  that you opened and checked them, which figures were added or redrawn, the
+  `getrsync` output (or the `getrsync` line itself where the alias does not
+  exist) in a code block of its own (section 9), and
   anything left stale, unrendered or unverified.
