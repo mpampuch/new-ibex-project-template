@@ -50,7 +50,22 @@ TODO
 Report what was observed. Every number, figure and table must come from an
 output file listed under Provenance. Keep observations here and interpretation
 in the Discussion. Include negative and null results.
-Figures: ![Caption.](figures/name.png){#fig-name}  cited as @fig-name.
+
+Be visual. Every main result gets a figure:
+- first include suitable images the analysis already produced (copy them into
+  figures/);
+- then plot tables and metrics that have no figure yet, with a small script
+  kept next to its output (figures/name.py writes figures/name.png);
+- if a result has no sensible figure, give the number or a small table.
+The caption states the finding, then what is plotted and n. Label axes with
+units, use a colour-blind-safe palette, PNG at 300 dpi or SVG. Cite each figure
+in the text as @fig-name. One subsection per result:
+
+## TODO: result stated as a finding
+
+TODO: what was observed, with the number, citing @fig-name.
+
+![TODO: finding. What is plotted, sample set, n.](figures/name.png){#fig-name}
 -->
 
 TODO
@@ -80,6 +95,7 @@ TODO: decisions the researcher needs to make, checks not yet run, planned work.
 | Run name(s) / Slurm job ID(s) | TODO |
 | Input data (paths, accessions, checksums) | TODO |
 | Output paths used for this report | TODO |
+| Figures (one row each: file, script or tool, input file) | TODO |
 | Software and container versions | TODO |
 | Reference genome build / annotation | TODO |
 | Random seeds | TODO |

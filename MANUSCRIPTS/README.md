@@ -31,8 +31,9 @@ A snapshot directory holds:
 | --- | --- |
 | `<prefix>_<name>.qmd` / `.pdf` | The document: manuscript draft, or report with Methods, Results, Discussion and Provenance |
 | `<prefix>_<name>_slides.qmd` / `.html` | Briefing deck: what was done, what came out, what needs a decision |
-| `figures/`, `tables/` | Small final figures and summary tables used by the two files above |
+| `figures/`, `tables/` | Small final figures, the scripts that draw them, and summary tables used by the two files above |
 | `references.bib` | Bibliography for this snapshot |
+| `.render-stamp` | Checksum of the sources at the last render, written by `render` |
 
 ## How versions work
 
@@ -67,6 +68,20 @@ MANUSCRIPTS/_scripts/manuscripts.sh index
 Rendering needs [Quarto](https://quarto.org) 1.4 or newer on `PATH`. Typst
 ships with Quarto, so no LaTeX install is required.
 
+Whoever edits a snapshot renders it in the same sitting. AI agents render and
+check the PDF and deck themselves; the researcher should only ever have to open
+them. `INDEX.md` shows `not rendered` or `stale render` for a snapshot whose
+sources (text, figures, tables, bibliography) changed after its last render.
+
+## Figures
+
+Reports and decks are visual first: every main result is shown as a figure.
+Images the analysis already produced are copied into the snapshot's `figures/`.
+Results that only exist as tables or metrics are plotted with a small script
+kept next to its output (`figures/mapping-rate.py` writes
+`figures/mapping-rate.png`). Scripts only read final output files and draw;
+they are run before rendering, not from inside the `.qmd`.
+
 ## Rules for whoever writes here, human or AI
 
 The full rules are in
@@ -84,3 +99,7 @@ If that bundle has been removed, these are the ones that matter:
 6. After a re-analysis, update every report and manuscript section that used
    the old result, and say what changed.
 7. Keep data out of this directory. Figures and small summary tables only.
+8. Show results as figures: reuse images the analysis produced, and plot the
+   tables and metrics that have none.
+9. Render after every edit and check the PDF and deck. Nobody should have to
+   render a snapshot before reading it.

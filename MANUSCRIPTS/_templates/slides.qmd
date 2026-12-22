@@ -19,7 +19,9 @@ bioinformatics, genomics). Purpose: let them understand in a few minutes what
 the agent did and check it. Do not explain field basics. Do explain every
 choice the agent made that the researcher did not specify.
 About 8 to 15 slides. One idea per slide. Numbers must match the document of
-the same snapshot. Delete these comments and every TODO before rendering.
+the same snapshot. Be visual: each result slide is a figure from figures/ (the
+same files as the document) with one sentence saying what it shows.
+Delete these comments and every TODO before rendering.
 -->
 
 ## In one slide
@@ -43,20 +45,23 @@ annotation.
 
 ## Workflow
 
-TODO: the steps in order, tool and version for each. A simple diagram is fine.
+TODO: the steps in order, tool and version for each. Prefer a diagram.
 
 ## Choices I made that you did not specify
 
 TODO: parameter, threshold or method; the value chosen; why; what the
 alternative was. Flag anything that changes a scientific result.
 
-## Result 1
+## TODO: result 1 stated as a finding
 
-TODO: one figure or table, one sentence stating what it shows.
+<!-- ![](figures/name.png){fig-align="center" height="420"} -->
 
-## Result 2
+TODO: the figure, and one sentence stating what it shows with its number. A
+small table only if there is no figure.
 
-TODO
+## TODO: result 2 stated as a finding
+
+TODO: as above. One slide per main result.
 
 ## Checks and validation
 

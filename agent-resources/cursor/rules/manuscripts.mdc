@@ -22,8 +22,12 @@ Before writing up, read `agent-resources/instructions/manuscripts-and-reports.md
   clock at creation.
 - Never edit a snapshot in place. Run
   `MANUSCRIPTS/_scripts/manuscripts.sh new report <slug>` or `new manuscript`;
-  the previous snapshot moves to `archive/` unchanged. Then edit and run
-  `manuscripts.sh render ...`.
+  the previous snapshot moves to `archive/` unchanged.
+- Make reports and decks visual. Every main result gets a figure: include
+  suitable images the analysis already produced, and plot tables or metrics
+  that have none with a small script kept in the snapshot's `figures/`.
+- Render it yourself. After every edit run `manuscripts.sh render ...`, open
+  the PDF and deck, and check them. Never ask the researcher to render.
 - After a re-analysis, update every report and manuscript section that used the
   old result, and tell the researcher what changed. Never leave a document that
   looks current but is not.
